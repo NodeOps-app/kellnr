@@ -114,7 +114,7 @@ pub async fn list_tokens(
     security(("session_cookie" = []))
 )]
 pub async fn list_users(
-    _user: AdminUser,
+    _user: MaybeUser,
     State(db): DbState,
 ) -> Result<Json<Vec<User>>, RouteError> {
     Ok(Json(db.get_users().await?))
